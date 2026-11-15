@@ -19,16 +19,19 @@ description: > # this means to ignore newlines until "baseurl:"
   This is my personal blog where I write about my projects.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "http://hmistry.github.io" # the base hostname & protocol for your site, e.g. http://example.com
-twitter_username: hmistry0
+twitter_username: hmistry0  # X (formerly Twitter) handle
 github_username:  hmistry
 linkedin_username:  hmistry2
 google_analytics: G-D7C7HX2GK4
 
+# Show post tags as chips on the home page and posts
+show_tags: false
+
 # Build settings
 markdown: kramdown
-theme: minima
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
 sass:
   quiet_deps: true
 

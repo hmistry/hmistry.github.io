@@ -95,10 +95,6 @@ GEM
     logger (1.7.0)
     mercenary (0.4.0)
     mini_i18n (1.1.0)
-    minima (2.5.2)
-      jekyll (>= 3.5, < 5.0)
-      jekyll-feed (~> 0.9)
-      jekyll-seo-tag (~> 2.1)
     pathutil (0.16.2)
       forwardable-extended (~> 2.6)
     public_suffix (7.0.5)
@@ -177,8 +173,8 @@ DEPENDENCIES
   jekyll (~> 4.4)
   jekyll-compose
   jekyll-feed
+  jekyll-seo-tag
   jekyll-timeago
-  minima
   tzinfo-data
 
 RUBY VERSION

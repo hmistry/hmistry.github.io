@@ -13,10 +13,9 @@ gem "jekyll", "~> 4.4"
 # uncomment the line below. To upgrade, run `bundle update github-pages`.
 # gem 'github-pages', versions['github-pages'], group: :jekyll_plugins
 
-gem "minima"
-
 group :jekyll_plugins do
   gem "jekyll-feed" #, "~> 0.17"
+  gem "jekyll-seo-tag"
   gem "jekyll-compose"
   gem "jekyll-timeago" #, "~> 0.15"
 end
