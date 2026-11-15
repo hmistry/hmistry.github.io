@@ -3,7 +3,7 @@ layout: post
 title:  Why Smart Thermostats Still Struggle — and How Room-Level Sensing Finally Fixed My Home
 date:   2026-01-08
 categories: home-diy
-tags: home-assistant smart-thermostat hvac raspberry-pi
+tags: home-assistant smart-thermostat hvac
 excerpt_separator: <!--more-->
 ---
 

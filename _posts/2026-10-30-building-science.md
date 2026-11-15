@@ -9,9 +9,9 @@ excerpt_separator: <!--more-->
 
 Lately I've been diving into building science, and Claude AI has been a great tool for exploring solutions and learning along the way. I start by separating concepts and theory from the problem I'm trying to solve. This helps me understand the underlying dynamics and notice when Claude goes astray.
 
-> **Disclaimer:** I used Claude AI to generate these guides and tools, so they may contain mistakes. Use at your own risk and consult a qualified professional.
-
 <!--more-->
+
+> **Disclaimer:** I used Claude AI to generate these guides and tools, so they may contain mistakes. Use at your own risk and consult a qualified professional.
 
 ## Residential Building Science Guides
 

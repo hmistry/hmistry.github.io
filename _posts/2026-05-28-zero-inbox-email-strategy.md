@@ -7,8 +7,6 @@ tags: productivity
 excerpt_separator: <!--more-->
 ---
 
-# My Near-Zero Inbox System
-
 I’ve tried several “zero inbox” strategies over the years but none of them have stuck. Most systems I tried had similar failures: they moved the mess somewhere else instead of helping to manage it, grew a backlog over time, and required high effort to stay functional.
 
 I've come up with a new strategy after brainstorming with ChatGPT - built around workflow, visibility, and automation - that finally stuck. The approach improves the signal-to-noise ratio by chunking emails by importance while Gmail filters handle the sorting automatically. (I use "label" and "folder" interchangeably to refer to Gmail's label-based organizational system.) This system is built for Gmail, though the principles can apply to other compatible email services.

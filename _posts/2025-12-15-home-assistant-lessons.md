@@ -3,7 +3,7 @@ layout: post
 title: "Home Assistant: Lessons Learned"
 date:  2025-12-15
 categories: home-diy
-tags: home-assistant raspberry-pi
+tags: home-assistant
 excerpt_separator: <!--more-->
 ---
 

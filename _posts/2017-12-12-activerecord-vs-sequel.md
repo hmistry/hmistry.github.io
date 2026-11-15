@@ -3,7 +3,7 @@ layout: post
 title:  ActiveRecord vs Sequel Performance
 date:   2017-12-11
 categories: software
-tags: ruby gems performance
+tags: ruby performance
 excerpt_separator: <!--more-->
 ---
 
@@ -15,8 +15,13 @@ I ran some benchmarking tests to evaluate the performance difference, if any, be
 <br>
 #### Contents:
 - [Setup](#setup)
-- [Results](#results)
-- [Conclusion](#conclusion)
+- [Results:](#results)
+  - [1. Loading the ORM](#1-loading-the-orm)
+  - [2. Creating records](#2-creating-records)
+  - [3. Updating records](#3-updating-records)
+  - [4. Querying records](#4-querying-records)
+  - [5. Queries - Lazy typecasting \& Timestamps](#5-queries---lazy-typecasting--timestamps)
+- [Conclusion:](#conclusion)
 
 <br>
 ## Setup
