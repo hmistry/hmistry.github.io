@@ -1,9 +1,11 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://hmistry.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="http://hmistry.github.io/" rel="alternate" type="text/html" /><updated>2026-12-10T01:04:29+00:00</updated><id>http://hmistry.github.io/feed.xml</id><title type="html">Hiren Mistry</title><subtitle>This is my personal blog where I write about my projects.
-</subtitle><entry><title type="html">Hearing Loss Simulator: Hear What a Hearing-Impaired Person Hears</title><link href="http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator-v1.html" rel="alternate" type="text/html" title="Hearing Loss Simulator: Hear What a Hearing-Impaired Person Hears" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator-v1</id><content type="html" xml:base="http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator-v1.html"><![CDATA[<p>It is hard to understand what someone with hearing loss is dealing with: spoken words can be missed or choppy, too soft or too loud. Hearing aids help, but only so much, and they create new problems like amplifying background noise.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://hmistry.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="http://hmistry.github.io/" rel="alternate" type="text/html" /><updated>2026-12-11T07:42:54+00:00</updated><id>http://hmistry.github.io/feed.xml</id><title type="html">Hiren Mistry</title><subtitle>This is my personal blog where I write about my projects.
+</subtitle><entry><title type="html">Hearing Loss Simulator: Hear What a Hearing-Impaired Person Hears</title><link href="http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator.html" rel="alternate" type="text/html" title="Hearing Loss Simulator: Hear What a Hearing-Impaired Person Hears" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator</id><content type="html" xml:base="http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator.html"><![CDATA[<p>It is hard to understand what someone with hearing loss is dealing with: spoken words can be missed or choppy, too soft or too loud. Hearing aids help, but only so much, and they create new problems like amplifying background noise.</p>
 
-<p>I built a <a href="/pages/hearing-loss-simulator.html">Hearing Loss Simulator</a> that plays any sound the way a person with a given hearing profile might hear it, with and without a simple hearing aid. It is for audiologists, people with hearing loss, and the family and friends who support them.</p>
+<p>I built a <a href="/pages/hearing-loss-simulator.html" target="_blank" rel="noopener">Hearing Loss Simulator</a> that plays any sound the way a person with a given hearing profile might hear it, with and without a simple hearing aid. It is for audiologists, people with hearing loss, and the family and friends who support them.</p>
 
 <!--more-->
+
+<p><img src="/assets/images/hearing-loss-simulator-v1b.png" alt="App screenshots" /></p>
 
 <h2 id="what-the-app-does">What the App Does</h2>
 
@@ -11,6 +13,7 @@
   <li><strong>Simulates hearing loss.</strong> Takes a sound clip and an audiogram profile, and plays it back as the listener might hear it.</li>
   <li><strong>Simulates a hearing aid.</strong> Applies a simple hearing aid compensation based on the NAL-R fitting formula on top of the hearing loss profile, to show how much an aid can recover and where it falls short.</li>
   <li><strong>Compares side by side.</strong> Switch between the original, hearing loss only, and hearing loss + hearing aid versions of the same clip.</li>
+  <li><strong>Shows what is affected.</strong> Plots the hearing profile on a “speech banana” audiogram with common daily sounds, so you can see which speech and everyday sounds fall below the hearing threshold.</li>
 </ol>
 
 <h2 id="features">Features</h2>
@@ -24,9 +27,16 @@
       <li>Custom profile, entered from an audiogram done by an audiologist</li>
     </ul>
   </li>
-  <li><strong>Sounds:</strong> choose from built-in samples, or upload or record your own clip. <!-- TODO: list the built-in samples (speech, music, restaurant noise, etc.)? --></li>
+  <li><strong>Sounds:</strong>
+    <ul>
+      <li>Voice: 10 common phrases used in hearing tests</li>
+      <li>Voice in noise: speech with background babble at 4 levels, from easy to difficult, similar to the QuickSIN test</li>
+      <li>Tone generator: 100 Hz to 10 kHz</li>
+      <li>Your own clip: upload or record</li>
+    </ul>
+  </li>
   <li><strong>Tinnitus:</strong> add a tinnitus effect to the playback.</li>
-  <li><strong>Export:</strong> save the simulated audio as a WAV file.</li>
+  <li><strong>Export:</strong> save a WAV file with the original audio, a 3-second gap, then the same audio with the current playback settings applied (hearing loss only, or hearing loss + hearing aid).</li>
 </ul>
 
 <h2 id="limitations">Limitations</h2>
@@ -39,7 +49,7 @@
 
 <h2 id="try-it">Try It</h2>
 
-<p><a href="/pages/hearing-loss-simulator.html">Open the Hearing Loss Simulator</a>. Start with a voice clip and hearing profile of someone you know, then switch between the original and the simulated versions. Hearing the difference makes the challenge much easier to understand than looking at an audiogram chart alone.</p>]]></content><author><name></name></author><category term="software" /><category term="health" /><summary type="html"><![CDATA[It is hard to understand what someone with hearing loss is dealing with: spoken words can be missed or choppy, too soft or too loud. Hearing aids help, but only so much, and they create new problems like amplifying background noise. I built a Hearing Loss Simulator that plays any sound the way a person with a given hearing profile might hear it, with and without a simple hearing aid. It is for audiologists, people with hearing loss, and the family and friends who support them.]]></summary></entry><entry><title type="html">Technical Interview Preparation Guides</title><link href="http://hmistry.github.io/software/2026/11/29/tech-interview-prep.html" rel="alternate" type="text/html" title="Technical Interview Preparation Guides" /><published>2026-11-29T00:00:00+00:00</published><updated>2026-11-29T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2026/11/29/tech-interview-prep</id><content type="html" xml:base="http://hmistry.github.io/software/2026/11/29/tech-interview-prep.html"><![CDATA[<p>Most technical interview prep sites are too detailed, cover too many items, or sit behind a paywall. I wanted something simpler: a quick review and practice set for topics I have learned before. I used Claude AI to create three focused guides on algorithms, SQL-Databases, and system design with just the key details.</p>
+<p><a href="/pages/hearing-loss-simulator.html" target="_blank" rel="noopener">Open the Hearing Loss Simulator</a>. Start with a voice clip and the hearing profile of someone you know, then switch between the original and the simulated versions. Hearing the difference makes the challenge much easier to understand than looking at an audiogram chart alone.</p>]]></content><author><name></name></author><category term="software" /><category term="health" /><summary type="html"><![CDATA[It is hard to understand what someone with hearing loss is dealing with: spoken words can be missed or choppy, too soft or too loud. Hearing aids help, but only so much, and they create new problems like amplifying background noise. I built a Hearing Loss Simulator that plays any sound the way a person with a given hearing profile might hear it, with and without a simple hearing aid. It is for audiologists, people with hearing loss, and the family and friends who support them.]]></summary></entry><entry><title type="html">Technical Interview Preparation Guides</title><link href="http://hmistry.github.io/software/2026/11/29/tech-interview-prep.html" rel="alternate" type="text/html" title="Technical Interview Preparation Guides" /><published>2026-11-29T00:00:00+00:00</published><updated>2026-11-29T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2026/11/29/tech-interview-prep</id><content type="html" xml:base="http://hmistry.github.io/software/2026/11/29/tech-interview-prep.html"><![CDATA[<p>Most technical interview prep sites are too detailed, cover too many items, or sit behind a paywall. I wanted something simpler: a quick review and practice set for topics I have learned before. I used Claude AI to create three focused guides on algorithms, SQL-Databases, and system design with just the key details.</p>
 
 <!--more-->
 
