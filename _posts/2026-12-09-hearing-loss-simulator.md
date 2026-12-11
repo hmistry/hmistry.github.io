@@ -35,7 +35,7 @@ I built a [Hearing Loss Simulator]({{ '/pages/hearing-loss-simulator.html' | rel
   - Tone generator: 100 Hz to 8 kHz
   - Your own clip: upload or record
 - **Tinnitus:** add a tinnitus effect to the playback.
-- **Export:** save a WAV file with the original audio, a 3-second gap, then the same audio with the current playback settings applied (hearing loss only, or hearing loss + hearing aid).
+- **Export:** save a MP3 file with the original audio, a 3-second gap, then the same audio with the current playback settings applied (hearing loss only, or hearing loss + hearing aid).
 
 ## Limitations
 
