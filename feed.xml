@@ -1,5 +1,158 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://hmistry.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="http://hmistry.github.io/" rel="alternate" type="text/html" /><updated>2026-12-12T05:44:56+00:00</updated><id>http://hmistry.github.io/feed.xml</id><title type="html">Hiren Mistry</title><subtitle>This is my personal blog where I write about my projects.
-</subtitle><entry><title type="html">Hearing Loss Simulator: Hear What a Hearing-Impaired Person Hears</title><link href="http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator.html" rel="alternate" type="text/html" title="Hearing Loss Simulator: Hear What a Hearing-Impaired Person Hears" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator</id><content type="html" xml:base="http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator.html"><![CDATA[<p>It is hard to understand what someone with hearing loss is dealing with: spoken words can be missed or choppy, too soft or too loud. Hearing aids help, but only so much, and they create new problems like amplifying background noise.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://hmistry.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="http://hmistry.github.io/" rel="alternate" type="text/html" /><updated>2026-12-27T06:22:35+00:00</updated><id>http://hmistry.github.io/feed.xml</id><title type="html">Hiren Mistry</title><subtitle>This is my personal blog where I write about my projects.
+</subtitle><entry><title type="html">Soundproofing: Measuring Noise on a Budget</title><link href="http://hmistry.github.io/home-diy/2026/12/26/soundproofing-measuring-noise-on-a-budget.html" rel="alternate" type="text/html" title="Soundproofing: Measuring Noise on a Budget" /><published>2026-12-26T00:00:00+00:00</published><updated>2026-12-26T00:00:00+00:00</updated><id>http://hmistry.github.io/home-diy/2026/12/26/soundproofing-measuring-noise-on-a-budget</id><content type="html" xml:base="http://hmistry.github.io/home-diy/2026/12/26/soundproofing-measuring-noise-on-a-budget.html"><![CDATA[<p>To design soundproofing for a house, you need to know how loud the noise sources are and their spectrum. Published noise levels and spectra are available, but measured data is better because the design then fits your specific situation.</p>
+
+<p>I measured two things on a budget, with $115 of gear: the sound level and spectrum of different noise sources, and how much sound the room already blocks as my starting point. It worked well and was easy to do with a calibrated mic, a sound calibrator, an iOS recording app and a Python script.</p>
+
+<!--more-->
+
+<h2 id="equipment">Equipment</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Item</th>
+      <th>Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>94 dB sound calibrator</td>
+      <td>$76</td>
+    </tr>
+    <tr>
+      <td>Dayton Audio iMM-6 calibrated mic</td>
+      <td>$25</td>
+    </tr>
+    <tr>
+      <td>Apple USB-C to 3.5 mm headphone jack adapter (has a good ADC)</td>
+      <td>$9</td>
+    </tr>
+    <tr>
+      <td>Mini lapel mic foam covers, 6 pcs (wind filter)</td>
+      <td>$5</td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><strong>$115</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>I already owned the iPad, stand and USB-C cable.</p>
+
+<p>Software:</p>
+
+<ul>
+  <li>iOS recording app that can turn off the mic automatic gain control (AGC)</li>
+  <li>Python script to process the recordings</li>
+</ul>
+
+<p><img src="/assets/images/recording-gear.jpg" alt="Recording gear" /></p>
+
+<h4 id="recording-app">Recording App</h4>
+
+<p>I built a quick iOS app with the help of Claude AI, using Swift Playgrounds, to make sure AGC is off and the audio is saved as WAV files. It has just the features I needed and worked well for my limited personal use. I did not have to install Xcode or deal with an Apple developer account.</p>
+
+<h2 id="measuring-process">Measuring Process</h2>
+
+<p>For each measurement:</p>
+
+<ol>
+  <li>Record the 94 dB calibrator</li>
+  <li>Record the noise, 5 minutes outside and 5 minutes inside</li>
+  <li>Record the 94 dB calibrator again</li>
+</ol>
+
+<h2 id="mic-placement">Mic Placement</h2>
+
+<ul>
+  <li><strong>Outside:</strong> 1 m away from the external wall of the room</li>
+  <li><strong>Inside:</strong> 1 m away from the external wall, adjacent walls and large furniture, at a height of about 1.5 m</li>
+</ul>
+
+<p>The 1 m distance reduces the effect of sound reflections from the walls.</p>
+
+<h2 id="measuring-strategy">Measuring Strategy</h2>
+
+<p>From best to least ideal:</p>
+
+<ol>
+  <li><strong>Two mics:</strong> record outside and inside at the same time.</li>
+  <li><strong>One mic:</strong> alternate 5 minutes outside and 5 minutes inside. Take multiple sets to average the noise and the room’s sound loss.</li>
+  <li><strong>No access outside the room:</strong> record external noise from inside the room with a large window open.</li>
+</ol>
+
+<p>I used the one mic setup. The less ideal options still give you measured data for your own case.</p>
+
+<h2 id="processing-the-recordings">Processing the Recordings</h2>
+
+<p>Each measurement set gives 4 audio files: calibrator before, noise outside, noise inside, and calibrator after. The Python script takes these along with the mic’s calibration file.</p>
+
+<p>What my script does:</p>
+
+<ol>
+  <li><strong>Sets the level.</strong> The 94 dB recordings give the offset from digital level to real sound pressure level (SPL).</li>
+  <li><strong>Checks for drift.</strong> It compares the calibrator recordings from before and after. It warns above 0.3 dB of drift, and leaves the set out of the averages above 1 dB.</li>
+  <li><strong>Rejects bad recordings.</strong> Noise recordings that are clipped or peak too close to the digital limit are excluded.</li>
+  <li><strong>Splits the sound into bands.</strong> It uses 27 1/3-octave bands from 25 Hz to 10 kHz and applies the mic’s calibration correction to each band.</li>
+  <li><strong>Calculates the noise reduction.</strong> For steady noise like freeway traffic, it subtracts the inside level from the outside level in each band.</li>
+  <li><strong>Averages the sets.</strong> Multiple sets are combined into one result.</li>
+</ol>
+
+<p>What it outputs:</p>
+
+<ul>
+  <li><strong>Summary report:</strong> noise spectrum in dB SPL, overall dBA level, noise reduction by band, a Noise Criteria (NC) rating for the room, and any warnings</li>
+  <li><strong>CSV file:</strong> the same levels by band</li>
+  <li><strong>Plot:</strong> noise spectrum and noise reduction charts</li>
+</ul>
+
+<p>I enter the noise spectrum by hand into my <a href="/pages/soundproof-design-lab.html" target="_blank" rel="noopener">Soundproof Design Lab</a> app.</p>
+
+<h4 id="limitations">Limitations</h4>
+
+<ul>
+  <li>Noise reduction is only calculated for steady noise. For intermittent or impulsive noise, the script reports the levels only.</li>
+  <li>The noise reduction is for the room as a whole, including windows and any other sound paths. It is not a rating of the wall alone.</li>
+  <li>The script uses one calibration per set, so it handles the one mic strategy. Two mics need a separate calibration for each mic and a modified script.</li>
+</ul>
+
+<h2 id="results">Results</h2>
+
+<p>These are the results from one set of traffic noise recordings, with the room closed:</p>
+
+<ul>
+  <li><strong>Outside:</strong> 65.7 dBA average</li>
+  <li><strong>Inside:</strong> 40.5 dBA average, NC-35</li>
+  <li><strong>Noise reduction:</strong> 25.2 dBA</li>
+  <li><strong>Calibrator drift:</strong> 0.15 dB, within the 0.3 dB limit</li>
+</ul>
+
+<p><img src="/assets/images/recording-noise-plot.png" alt="Noise spectrum and noise reduction by band" /></p>
+
+<p>What the data shows:</p>
+
+<ul>
+  <li><strong>Weakest bands:</strong> the room blocks the least at 40-50 Hz (15-17 dB) and 315 Hz (18 dB). A single dBA number does not show this.</li>
+</ul>
+
+<p>Next steps:</p>
+
+<ul>
+  <li><strong>Take more sets.</strong> Traffic was not steady, and with one mic the outside and inside recordings are from different times. One set gives a rough number so need to average out the traffic with multiple sets.</li>
+  <li><strong>Record the noise floor.</strong> I did not, so the reduction above 3 kHz is not reliable. It can be the mic’s own noise instead of the room.</li>
+</ul>
+
+<p>Overall:</p>
+
+<ul>
+  <li>The process was easy enough to do and gave me measured levels and spectra to design with.</li>
+  <li>This is DIY grade, not pro grade. It is not the most accurate, but it gives me a good idea based on measurements instead of reference materials.</li>
+</ul>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>A calibrated mic, a 94 dB calibrator and a recording app with AGC off are enough to get usable noise data for a soundproofing design. Next, I am looking forward to seeing how this data helps in designing the soundproofing with my <a href="/pages/soundproof-design-lab.html" target="_blank" rel="noopener">Soundproof Design Lab</a> app.</p>]]></content><author><name></name></author><category term="home-diy" /><category term="building-science" /><summary type="html"><![CDATA[To design soundproofing for a house, you need to know how loud the noise sources are and their spectrum. Published noise levels and spectra are available, but measured data is better because the design then fits your specific situation. I measured two things on a budget, with $115 of gear: the sound level and spectrum of different noise sources, and how much sound the room already blocks as my starting point. It worked well and was easy to do with a calibrated mic, a sound calibrator, an iOS recording app and a Python script.]]></summary></entry><entry><title type="html">Hearing Loss Simulator: Hear What a Hearing-Impaired Person Hears</title><link href="http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator.html" rel="alternate" type="text/html" title="Hearing Loss Simulator: Hear What a Hearing-Impaired Person Hears" /><published>2026-12-09T00:00:00+00:00</published><updated>2026-12-09T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator</id><content type="html" xml:base="http://hmistry.github.io/software/2026/12/09/hearing-loss-simulator.html"><![CDATA[<p>It is hard to understand what someone with hearing loss is dealing with: spoken words can be missed or choppy, too soft or too loud. Hearing aids help, but only so much, and they create new problems like amplifying background noise.</p>
 
 <p>I built a <a href="/pages/hearing-loss-simulator.html" target="_blank" rel="noopener">Hearing Loss Simulator</a> that plays any sound the way a person with a given hearing profile might hear it, with and without a simple hearing aid. It is for audiologists, people with hearing loss, and the family and friends who support them.</p>
 
@@ -470,178 +623,372 @@
 <ul>
   <li>For in-depth details on implementation and results, see <a href="https://github.com/hmistry/smart-thermostat-controller/blob/main/smart_thermostat_controller_design.md">Smart Thermostat Controller Design and Results</a></li>
   <li>Other project information is available in <a href="https://github.com/hmistry/smart-thermostat-controller">Smart Thermostat Controller Github repository</a></li>
-</ul>]]></content><author><name></name></author><category term="home-diy" /><category term="home-assistant" /><category term="smart-thermostat" /><category term="hvac" /><summary type="html"><![CDATA[Most residential forced-air HVAC systems struggle with uneven heating and cooling — not because of bad equipment, but because they lack the sensing and control needed to adapt to real-world conditions inside a home. After years of dealing with hot and cold rooms in a home with two-zone forced-air HVAC system, I built a custom room-sensing thermostat controller to address the root causes with a budget-friendly cost structure. After ten months of daily use, the home has been noticeably more comfortable, with only a modest increase in energy usage. This post explains why most thermostat designs fall short and what worked better in practice.]]></summary></entry><entry><title type="html">Home Assistant: Lessons Learned</title><link href="http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html" rel="alternate" type="text/html" title="Home Assistant: Lessons Learned" /><published>2025-12-15T00:00:00+00:00</published><updated>2025-12-15T00:00:00+00:00</updated><id>http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons</id><content type="html" xml:base="http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html"><![CDATA[<p>My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 6+ months.</p>
+</ul>]]></content><author><name></name></author><category term="home-diy" /><category term="home-assistant" /><category term="smart-thermostat" /><category term="hvac" /><summary type="html"><![CDATA[Most residential forced-air HVAC systems struggle with uneven heating and cooling — not because of bad equipment, but because they lack the sensing and control needed to adapt to real-world conditions inside a home. After years of dealing with hot and cold rooms in a home with two-zone forced-air HVAC system, I built a custom room-sensing thermostat controller to address the root causes with a budget-friendly cost structure. After ten months of daily use, the home has been noticeably more comfortable, with only a modest increase in energy usage. This post explains why most thermostat designs fall short and what worked better in practice.]]></summary></entry><entry><title type="html">Home Assistant: Lessons Learned</title><link href="http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html" rel="alternate" type="text/html" title="Home Assistant: Lessons Learned" /><published>2025-12-15T00:00:00+00:00</published><updated>2026-12-26T00:00:00+00:00</updated><id>http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons</id><content type="html" xml:base="http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html"><![CDATA[<p>My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 18+ months and counting.</p>
 
-<p>Below are my experience-based tips that may help you build a stable Home Assistant platform.</p>
+<p>Below are my current setup, the experience-based tips that keep it stable, and a log of maintenance procedures for future reference.</p>
+
+<p><em>Updated December 2026: added my hardware and app list, long-term history with InfluxDB, recording offline device states, using Claude for dashboards, and Raspberry Pi and ESP32 bootloader updates.</em></p>
 
 <!--more-->
 
-<ol>
-  <li>
-    <p>SD Card → SSD (Most Important Fix)</p>
+<h2 id="my-current-setup">My Current Setup</h2>
 
+<p>This is what works well for me.</p>
+
+<h3 id="hardware">Hardware</h3>
+
+<ul>
+  <li>Raspberry Pi 5 8GB</li>
+  <li>Raspberry Pi heatsink</li>
+  <li>27W USB-C PD power supply</li>
+  <li>M.2 NVMe HAT</li>
+  <li>128GB M.2 NVMe SSD</li>
+  <li>Raspberry Pi 5 case (needs to fit the HAT+SSD)</li>
+</ul>
+
+<h3 id="useful-apps-add-ons-and-integrations">Useful Apps (Add-ons) and Integrations</h3>
+
+<ul>
+  <li><strong>MariaDB:</strong> stable, performant database. SQLite kept getting corrupted after a few weeks of use.</li>
+  <li><strong>InfluxDB:</strong> stores states and measurement data at their recorded timestamps.</li>
+  <li><strong>Uptime Kuma:</strong> checks internet and Wi-Fi uptime.</li>
+  <li><strong>HomeKit Bridge / HomeKit Device:</strong> see and control devices using HomeKit.</li>
+  <li><strong>Cloudflared:</strong> access HA over the internet through a secure tunnel.</li>
+  <li><strong>Advanced SSH &amp; Terminal:</strong> console access.</li>
+  <li><strong>FileBrowser:</strong> good file browsing UI with a text editor.</li>
+</ul>
+
+<h2 id="stability-fixes">Stability Fixes</h2>
+
+<h3 id="1-sd-card--ssd-most-important-fix">1. SD Card → SSD (Most Important Fix)</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>SD cards failed repeatedly once backups exceeded ~100 MB</li>
-          <li>Resulted in database file corruption and failed boots</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Avoid SD cards entirely for long-term HA installs</li>
-          <li>Use a NVMe SSD for main disk</li>
-        </ul>
-      </li>
+      <li>SD cards failed repeatedly once backups exceeded ~100 MB</li>
+      <li>Resulted in database file corruption and failed boots</li>
     </ul>
   </li>
-  <li>
-    <p>SQLite → MariaDB (Second Most Important Fix)</p>
-
+  <li>Fix:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>SQLite database corruption occurred frequently</li>
-          <li>Unsure whether root cause was SD card I/O, SQLite itself, or bad (entity) data</li>
-          <li>Lost historical data multiple times and had to start fresh</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Switch recorder to MariaDB (HA add-on)</li>
-          <li>Much more stable, even with large backup sizes and data migrations during updates</li>
-        </ul>
-      </li>
+      <li>Avoid SD cards entirely for long-term HA installs</li>
+      <li>Use an NVMe SSD for main disk</li>
     </ul>
   </li>
-  <li>
-    <p>Backups (Off-Device) (Third Most Important Thing)</p>
+</ul>
 
+<h3 id="2-sqlite--mariadb-second-most-important-fix">2. SQLite → MariaDB (Second Most Important Fix)</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>On-device backups don’t help when storage fails or file corruption occurs</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Back up frequently</li>
-          <li>Download backups off the HA disk periodically</li>
-          <li>Download and store backup encryption key off-device, see <code class="language-plaintext highlighter-rouge">Settings → System → Backup → Configure Backup Settings → Download Emergency Kit</code></li>
-          <li>Worst-case you minimize data loss to your most recent backup or easily restore all the devices, integrations, and configurations for a fresh start</li>
-        </ul>
-      </li>
+      <li>SQLite database corruption occurred frequently</li>
+      <li>Unsure whether root cause was SD card I/O, SQLite itself, or bad (entity) data</li>
+      <li>Lost historical data multiple times and had to start fresh</li>
     </ul>
   </li>
-  <li>
-    <p>“Disable → Change → Enable” Strategy For Modifying Entities</p>
-
+  <li>Fix:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>Modifying or deleting entities while active sometimes preceded DB issues</li>
-          <li>Using uninitialized entities in templates caused unpredictable behavior</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Disable entities before modifying or deleting</li>
-          <li>Re-enable after changes made and allow time for update events if applicable</li>
-        </ul>
-      </li>
+      <li>Switch recorder to MariaDB (HA add-on)</li>
+      <li>Much more stable, even with large backup sizes and data migrations during updates</li>
     </ul>
   </li>
-  <li>
-    <p>Be Patient With Boot / Shutdown</p>
+</ul>
 
+<h3 id="3-backups-off-device-third-most-important-thing">3. Backups (Off-Device) (Third Most Important Thing)</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>HA appears “hung” during boot or shutdown</li>
-          <li>Power-cycling too early made things worse by increasing file corruption risk</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Wait several minutes for Raspberry Pi to shutdown processes or boot up</li>
-          <li>Raspberry Pi is not a high-performance computer</li>
-        </ul>
-      </li>
+      <li>On-device backups don’t help when storage fails or file corruption occurs</li>
     </ul>
   </li>
-  <li>
-    <p>HA Upgrades Can Fail On Reboot</p>
-
+  <li>Fix:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>Failed boots after HA upgrades</li>
-          <li>Components with custom logic can fail on reboot after due to missing or uninitialized states</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Backup before every upgrade (download to off-device)</li>
-          <li>Harden custom logic/formulas against uninitialized, unknown, unavailable, none, or null states (see this <a href="https://community.home-assistant.io/t/how-to-handle-unknown-or-unavailable-states-in-template-entities-or-automations/411632/15">post on states</a>)</li>
-          <li>Use the Template Editor under <code class="language-plaintext highlighter-rouge">Developer Tools → Template</code> to test your formulas or state values</li>
-          <li>Check <code class="language-plaintext highlighter-rouge">Developer Tools → Statistics</code> and fix any issues</li>
-          <li>Check logs for any critical errors before and after upgrading under <code class="language-plaintext highlighter-rouge">Settings → System → Logs</code> and select the services/add-ons in the dropdown button</li>
-          <li>Use “Disable → change → enable” strategy when modifying entities</li>
-          <li>Sometimes starting fresh (without importing bad historical data) is necessary</li>
-        </ul>
-      </li>
+      <li>Back up frequently</li>
+      <li>Download backups off the HA disk periodically</li>
+      <li>Download and store backup encryption key off-device, see <code class="language-plaintext highlighter-rouge">Settings → System → Backup → Configure Backup Settings → Download Emergency Kit</code></li>
+      <li>Worst-case you minimize data loss to your most recent backup or easily restore all the devices, integrations, and configurations for a fresh start</li>
     </ul>
   </li>
-  <li>
-    <p>Always Validate Changes to <code class="language-plaintext highlighter-rouge">configuration.yaml</code></p>
+</ul>
 
+<h3 id="4-disable--change--enable-strategy-for-modifying-entities">4. “Disable → Change → Enable” Strategy For Modifying Entities</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>Invalid YAML configuration can prevent HA from booting</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Run “Check Configuration” under <code class="language-plaintext highlighter-rouge">Developer Tools → YAML → Check Configuration</code> after making changes and before restarting HA</li>
-        </ul>
-      </li>
+      <li>Modifying or deleting entities while active sometimes preceded DB issues</li>
+      <li>Using uninitialized entities in templates caused unpredictable behavior</li>
     </ul>
   </li>
-  <li>
-    <p>Clear Cache to Fix Broken Dashboards</p>
-
+  <li>Fix:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>Energy, Logs, or History pages fail to load but other dashboard works</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Test dashboard in a private browser window</li>
-          <li>If it works, clear caches</li>
-          <li>Desktop browser: hard reload / clear cache</li>
-          <li>iOS app: <code class="language-plaintext highlighter-rouge">Settings → Debug → Reset Frontend Cache</code></li>
-        </ul>
-      </li>
+      <li>Disable entities before modifying or deleting</li>
+      <li>Re-enable after changes made and allow time for update events if applicable</li>
     </ul>
   </li>
-  <li>
-    <p>Pairing Bluetooth Keyboard / Mouse via CLI to RPi</p>
+</ul>
 
+<h3 id="5-be-patient-with-boot--shutdown">5. Be Patient With Boot / Shutdown</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Reference: <a href="https://www.youtube.com/watch?v=UEmSsscijKE">Pairing Bluetooth Devices</a></li>
+      <li>HA appears “hung” during boot or shutdown</li>
+      <li>Power-cycling too early made things worse by increasing file corruption risk</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Wait several minutes for Raspberry Pi to shut down processes or boot up</li>
+      <li>Raspberry Pi is not a high-performance computer</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="6-ha-upgrades-can-fail-on-reboot">6. HA Upgrades Can Fail On Reboot</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>Failed boots after HA upgrades</li>
+      <li>Components with custom logic can fail after a reboot due to missing or uninitialized states</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Backup before every upgrade (download to off-device)</li>
+      <li>Harden custom logic/formulas against uninitialized, unknown, unavailable, none, or null states (see this <a href="https://community.home-assistant.io/t/how-to-handle-unknown-or-unavailable-states-in-template-entities-or-automations/411632/15">post on states</a>)</li>
+      <li>Use the Template Editor under <code class="language-plaintext highlighter-rouge">Developer Tools → Template</code> to test your formulas or state values</li>
+      <li>Check <code class="language-plaintext highlighter-rouge">Developer Tools → Statistics</code> and fix any issues</li>
+      <li>Check logs for any critical errors before and after upgrading under <code class="language-plaintext highlighter-rouge">Settings → System → Logs</code> and select the services/add-ons in the dropdown button</li>
+      <li>Use “Disable → change → enable” strategy when modifying entities</li>
+      <li>Sometimes starting fresh (without importing bad historical data) is necessary</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="7-always-validate-changes-to-configurationyaml">7. Always Validate Changes to <code class="language-plaintext highlighter-rouge">configuration.yaml</code></h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>Invalid YAML configuration can prevent HA from booting</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Run “Check Configuration” under <code class="language-plaintext highlighter-rouge">Developer Tools → YAML → Check Configuration</code> after making changes and before restarting HA</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="data-history">Data History</h2>
+
+<h3 id="8-keep-detailed-long-term-history-in-influxdb">8. Keep Detailed Long-Term History in InfluxDB</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>HA keeps full state history for 10 days by default (<code class="language-plaintext highlighter-rouge">purge_keep_days</code> in the recorder)</li>
+      <li>Sensor measurements are also saved as 5-minute statistics and deleted on the same schedule. After that, only hourly min, max, and mean values remain (see <a href="https://www.home-assistant.io/docs/configuration/long-term-statistics/">long-term statistics</a>).</li>
+      <li>This is sufficient for normal use, but not for detailed analysis of older data. For example, hourly values cannot show how fast a room’s temperature rises or falls, in minutes, or correlate those changes with different heater modes (states).</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Use InfluxDB to store the sensor data and states that need accurate timestamps</li>
+      <li>Set up the connection under <code class="language-plaintext highlighter-rouge">Settings → Devices &amp; services → Add Integration → InfluxDB</code></li>
       <li>
-        <p>Shell Commands used:</p>
+        <p>Choose what to store in <code class="language-plaintext highlighter-rouge">configuration.yaml</code>, by single entity or by pattern:</p>
 
-        <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># On your computer terminal</span>
+        <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">influxdb</span><span class="pi">:</span>
+  <span class="na">include</span><span class="pi">:</span> <span class="c1"># limits what's sent</span>
+    <span class="na">entities</span><span class="pi">:</span> <span class="c1"># single entities</span>
+      <span class="pi">-</span> <span class="s">sensor.hvac_mode</span>
+      <span class="pi">-</span> <span class="s">binary_sensor.heater_running</span>
+    <span class="na">entity_globs</span><span class="pi">:</span> <span class="c1"># all entities that match a pattern</span>
+      <span class="pi">-</span> <span class="s">sensor.*_temperature</span>
+      <span class="pi">-</span> <span class="s">sensor.*_humidity</span>
+</code></pre></div>        </div>
+      </li>
+      <li>Without an <code class="language-plaintext highlighter-rouge">include</code> or <code class="language-plaintext highlighter-rouge">exclude</code> filter, every entity is sent</li>
+      <li>Check the configuration (see #7) and restart HA to apply the changes</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="9-record-the-state-of-offline-devices">9. Record the State of Offline Devices</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>When a device goes offline, its entities change to <code class="language-plaintext highlighter-rouge">unavailable</code>. An entity with no value yet is <code class="language-plaintext highlighter-rouge">unknown</code>.</li>
+      <li><code class="language-plaintext highlighter-rouge">unknown</code> and <code class="language-plaintext highlighter-rouge">unavailable</code> states are not sent to InfluxDB, so you cannot derive good usage stats or correlate data with when a device was offline or online</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>
+        <p>Add a template sensor that reports these states as <code class="language-plaintext highlighter-rouge">offline</code>:</p>
+
+        <div class="language-jinja highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{{</span> <span class="s1">'offline'</span> <span class="nv">if</span> <span class="nv">states</span><span class="p">(</span><span class="s1">'sensor.xyz_state'</span><span class="p">)</span> <span class="nv">in</span> <span class="p">[</span><span class="s1">'unavailable'</span><span class="p">,</span> <span class="s1">'unknown'</span><span class="p">]</span> <span class="nv">else</span> <span class="nv">states</span><span class="p">(</span><span class="s1">'sensor.xyz_state'</span><span class="p">)</span> <span class="cp">}}</span>
+</code></pre></div>        </div>
+      </li>
+      <li>Add the template sensor to the InfluxDB <code class="language-plaintext highlighter-rouge">include</code> list (see #8)</li>
+      <li>Use this for text states only. A sensor with a unit of measurement must be numeric, so <code class="language-plaintext highlighter-rouge">offline</code> is not a valid value for it.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="dashboards">Dashboards</h2>
+
+<h3 id="10-clear-cache-to-fix-broken-dashboards">10. Clear Cache to Fix Broken Dashboards</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>Energy, Logs, or History pages fail to load but other dashboards work</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Test dashboard in a private browser window</li>
+      <li>If it works, clear caches</li>
+      <li>Desktop browser: hard reload / clear cache</li>
+      <li>iOS app: <code class="language-plaintext highlighter-rouge">Settings → Debug → Reset Frontend Cache</code></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="11-use-claude-to-build-dashboards-without-direct-access-to-ha">11. Use Claude to Build Dashboards, Without Direct Access to HA</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>Claude is really helpful for creating dashboards, but I have not given it direct access to my HA</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Give Claude a sanitized copy of the HA files to work on:
+        <ul>
+          <li>Dashboard YAML</li>
+          <li><code class="language-plaintext highlighter-rouge">configuration.yaml</code></li>
+          <li>Automations and scripts YAML</li>
+          <li>Entity list or registry</li>
+        </ul>
+      </li>
+      <li>Before sharing the files, I manually remove location coordinates, tokens, API keys, and secrets</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="maintenance-log">Maintenance Log</h2>
+
+<h3 id="12-update-the-raspberry-pi-5-bootloader">12. Update the Raspberry Pi 5 Bootloader</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li><a href="https://github.com/home-assistant/operating-system/releases/tag/18.0">Home Assistant OS 18.0</a> needs a Raspberry Pi 5 bootloader dated 2025-02-12 or newer. With an older one, display output can stop early in boot.</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Make a backup and update the bootloader with one of these methods:
+        <ol>
+          <li>
+            <p>Before the OS update, with a display and keyboard connected to the Raspberry Pi. Enter <code class="language-plaintext highlighter-rouge">login</code> to get to the OS prompt, then run:</p>
+
+            <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rpi-eeprom-update <span class="nt">-a</span>
+</code></pre></div>            </div>
+          </li>
+          <li>Before the OS update, use Raspberry Pi Imager to write a bootloader update image to a spare SD card, and boot from it</li>
+          <li>
+            <p>Right after the OS update, over SSH:</p>
+
+            <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ha os boards raspberrypi firmware update <span class="c"># use this after HAOS 18.0</span>
+</code></pre></div>            </div>
+          </li>
+        </ol>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="13-update-the-esp32-bootloader-esphome">13. Update the ESP32 Bootloader (ESPHome)</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>
+        <p>ESPHome logs showed this on an ESP32 device:</p>
+
+        <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ESPHome version 2026.6.4 compiled on 2026-07-05 13:41:25 -0700
+ESP32 Chip: ESP32 rev3.1, 2 core(s)
+Chip rev &gt;= 3.0 detected. Set minimum_chip_revision: "3.1" under esp32 &gt; framework &gt; advanced to reduce binary size
+Bootloader too old for OTA rollback and SRAM1 as IRAM (+40KB). Flash via USB once to update the bootloader
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>Normal wireless (OTA) updates do not replace the bootloader</p>
+      </li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Option 1: flash once via USB, as the log says</li>
+      <li>Option 2 (what I used): update it wirelessly. Full steps are in <a href="https://www.dbrand666.com/upgrading-esp32-bootloader-wirelessly-using-esphome/">Upgrading ESP32 bootloader wirelessly using ESPHome</a>. In short:
+        <ol>
+          <li>
+            <p>Temporarily allow bootloader updates over OTA and install:</p>
+
+            <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">ota</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">esphome</span>
+    <span class="na">allow_partition_access</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div>            </div>
+          </li>
+          <li>
+            <p>From the ESPHome container shell, flash the bootloader and check the logs:</p>
+
+            <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /config/esphome
+esphome upload <span class="nt">--bootloader</span> your-device.yaml
+esphome logs your-device.yaml
+</code></pre></div>            </div>
+          </li>
+          <li>
+            <p>Only after the log says the bootloader supports SRAM1 as IRAM, remove <code class="language-plaintext highlighter-rouge">allow_partition_access</code>, add the settings below, and install again:</p>
+
+            <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">esp32</span><span class="pi">:</span>
+  <span class="na">framework</span><span class="pi">:</span>
+    <span class="na">advanced</span><span class="pi">:</span>
+      <span class="na">minimum_chip_revision</span><span class="pi">:</span> <span class="s2">"</span><span class="s">3.1"</span> <span class="c1"># match the revision in your log</span>
+      <span class="na">sram1_as_iram</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div>            </div>
+          </li>
+        </ol>
+      </li>
+      <li>Do not interrupt the bootloader flash, and do not enable <code class="language-plaintext highlighter-rouge">sram1_as_iram</code> on the old bootloader. Either can leave the device unbootable until it is flashed via USB.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="14-pairing-bluetooth-keyboard--mouse-via-cli-to-rpi">14. Pairing Bluetooth Keyboard / Mouse via CLI to RPi</h3>
+
+<ul>
+  <li>Reference: <a href="https://www.youtube.com/watch?v=UEmSsscijKE">Pairing Bluetooth Devices</a></li>
+  <li>
+    <p>Shell Commands used:</p>
+
+    <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># On your computer terminal</span>
 ssh pi@raspberrypi.local
 
 <span class="c"># On the Raspberry Pi</span>
 <span class="nb">sudo </span>bluetoothctl
 agent on
-default agent
+default-agent
 scan on
 <span class="c"># Wait for device address</span>
 scan off
@@ -650,47 +997,45 @@ devices <span class="c"># To print list of devices found and their addresses</sp
 pair AA:BB:CC:DD:EE:FF
 connect AA:BB:CC:DD:EE:FF
 trust AA:BB:CC:DD:EE:FF <span class="c"># Allows RPi to trust device and reconnect on reboot</span>
-</code></pre></div>        </div>
-      </li>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="15-nvme-ssd-installation">15. NVMe SSD Installation</h3>
+
+<ul>
+  <li>References:
+    <ul>
+      <li><a href="https://warmestrobot.com/blog/2024/06/27/raspberry-pi-network-boot-guide-2/">Raspberry Pi Boot Guide</a></li>
+      <li><a href="https://www.martinrowan.co.uk/2024/02/installing-home-assistant-on-raspberry-pi-5-nvme-storage/">HA install on Raspberry Pi 5 with NVMe SSD</a></li>
     </ul>
   </li>
-  <li>
-    <p>NVMe SSD Installation</p>
+</ul>
 
+<h3 id="16-recover-files-from-a-failed-haos-boot-and-no-off-device-backup">16. Recover Files From a Failed HAOS Boot and No Off-Device Backup</h3>
+
+<ul>
+  <li>Notes
     <ul>
-      <li>References:
-        <ul>
-          <li><a href="https://warmestrobot.com/blog/2024/06/27/raspberry-pi-network-boot-guide-2/">Raspberry Pi Boot Guide</a></li>
-          <li><a href="https://www.martinrowan.co.uk/2024/02/installing-home-assistant-on-raspberry-pi-5-nvme-storage/">HA install on Raspberry Pi 5 with NVMe SSD</a></li>
-        </ul>
-      </li>
+      <li>Credits to HA community forum contributors for the solution (sorry, I lost the link to where I found it)</li>
+      <li>You can recover all the config files or on-device backups if you have the encryption key to unlock it on restore</li>
+      <li><a href="https://community.home-assistant.io/t/home-assistant-addon-filebrowser/282108">FileBrowser add-on</a>: GUI File browser</li>
+      <li><a href="https://github.com/hassio-addons/addon-ssh">Advanced SSH &amp; Terminal add-on</a>: SSH Terminal</li>
     </ul>
   </li>
-  <li>
-    <p>Recover Files From a Failed HAOS Boot and No Off-Device Backup</p>
+  <li>Steps:
+    <ol>
+      <li>Original HA SD card fails to boot - put aside</li>
+      <li>Use a new SD card and install a fresh copy of Home Assistant on it</li>
+      <li>Put the new SD card in Raspberry Pi and set up a new HA instance (no restoring backups)</li>
+      <li>Install Advanced SSH/Terminal and FileBrowser add-ons</li>
+      <li>Config SSH/Terminal and disable protection mode</li>
+      <li>Insert failed SD card via USB port on Raspberry Pi</li>
+      <li>Wait for notification in Settings saying multiple HAOS detected… make note of the USB path eg /dev/sda8 but do not fix</li>
+      <li>
+        <p>In HA SSH Terminal, do the following:</p>
 
-    <ul>
-      <li>Notes
-        <ul>
-          <li>Credits to HA community forum contributors for the solution (sorry, I lost the link to where I found it)</li>
-          <li>You can recover all the config files or on-device backups if you have the encryption key to unlock it on restore</li>
-          <li><a href="https://community.home-assistant.io/t/home-assistant-addon-filebrowser/282108">FileBrowser add-on</a>: GUI File browser</li>
-          <li><a href="https://github.com/hassio-addons/addon-ssh">Advanced SSH &amp; Terminal add-on</a>: SSH Terminal</li>
-        </ul>
-      </li>
-      <li>Steps:
-        <ol>
-          <li>Original HA SD card fails to boot - put aside</li>
-          <li>Use a new SD card and install a fresh copy of Home Assistant on it</li>
-          <li>Put the new SD card in Raspberry Pi and setup new HA instance (no restoring backups)</li>
-          <li>Install Advanced SSH/Terminal and FileBrowser add-ons</li>
-          <li>Config SSH/Terminal and disable protection mode</li>
-          <li>Insert failed SD card via USB port on Raspberry Pi</li>
-          <li>Wait for notification in Settings saying multiple HAOS detected… make note of the USB path eg /dev/sda8 but do not fix</li>
-          <li>
-            <p>In HA SSH Terminal, do the following:</p>
-
-            <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># login to correct container shell to access usb</span>
+        <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># login to correct container shell to access usb</span>
 <span class="nb">sudo </span>docker <span class="nb">exec</span> <span class="nt">-it</span> homeassistant /bin/bash
 <span class="nb">mkdir</span> /config/tmp <span class="c"># create a tmp folder</span>
 mount /dev/sda8 /config/tmp <span class="c"># mount SD card usb to tmp folder</span>
@@ -705,15 +1050,13 @@ mount /dev/sda8 /config/tmp <span class="c"># mount SD card usb to tmp folder</s
 <span class="c"># unmount USB</span>
 umount /config/tmp
 <span class="nb">exit</span> <span class="c"># exits the docker bash shell and brings you back to your terminal shell</span>
-</code></pre></div>            </div>
-          </li>
-          <li>Use FileBrowser to download /config/old_data</li>
-          <li>Re-enable SSH/Terminal protection mode</li>
-        </ol>
+</code></pre></div>        </div>
       </li>
-    </ul>
+      <li>Use FileBrowser to download /config/old_data</li>
+      <li>Re-enable SSH/Terminal protection mode</li>
+    </ol>
   </li>
-</ol>
+</ul>
 
 <h2 id="summary">Summary</h2>
 
@@ -727,7 +1070,9 @@ umount /config/tmp
   <li>Taking precautions when upgrading and having backup copies</li>
 </ul>
 
-<p>Now Home Assistant behaves like a reliable system!</p>]]></content><author><name></name></author><category term="home-diy" /><category term="home-assistant" /><summary type="html"><![CDATA[My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 6+ months. Below are my experience-based tips that may help you build a stable Home Assistant platform.]]></summary></entry><entry><title type="html">Using CDN to improve file uploads</title><link href="http://hmistry.github.io/software/2020/09/29/using-cdn-to-improve-uploads.html" rel="alternate" type="text/html" title="Using CDN to improve file uploads" /><published>2020-09-29T00:00:00+00:00</published><updated>2020-09-29T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2020/09/29/using-cdn-to-improve-uploads</id><content type="html" xml:base="http://hmistry.github.io/software/2020/09/29/using-cdn-to-improve-uploads.html"><![CDATA[<p>For one of my client projects, I explored different ways to increase upload speeds for large files uploaded from a desktop computer to AWS S3. The desktop computer was located in a different country, halfway around the world, with a throttled/restrictive outbound internet connection to the S3 storage located in the US region. One approach is doing parallel uploads but the focus was on how to get a faster connection.</p>
+<p>Now Home Assistant behaves like a reliable system!</p>
+
+<p>I’d like to give a big thank you to the Home Assistant and ESPHome teams for all the stability improvements and enhancements to the platforms.</p>]]></content><author><name></name></author><category term="home-diy" /><category term="home-assistant" /><summary type="html"><![CDATA[My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 18+ months and counting. Below are my current setup, the experience-based tips that keep it stable, and a log of maintenance procedures for future reference. Updated December 2026: added my hardware and app list, long-term history with InfluxDB, recording offline device states, using Claude for dashboards, and Raspberry Pi and ESP32 bootloader updates.]]></summary></entry><entry><title type="html">Using CDN to improve file uploads</title><link href="http://hmistry.github.io/software/2020/09/29/using-cdn-to-improve-uploads.html" rel="alternate" type="text/html" title="Using CDN to improve file uploads" /><published>2020-09-29T00:00:00+00:00</published><updated>2020-09-29T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2020/09/29/using-cdn-to-improve-uploads</id><content type="html" xml:base="http://hmistry.github.io/software/2020/09/29/using-cdn-to-improve-uploads.html"><![CDATA[<p>For one of my client projects, I explored different ways to increase upload speeds for large files uploaded from a desktop computer to AWS S3. The desktop computer was located in a different country, halfway around the world, with a throttled/restrictive outbound internet connection to the S3 storage located in the US region. One approach is doing parallel uploads but the focus was on how to get a faster connection.</p>
 
 <p>I discovered 3 ways to architect file uploads to AWS S3:
 <!--more--></p>
@@ -836,306 +1181,4 @@ If you use an issue tracker, put references to them at the bottom,
 like this:
 
 Resolves: <span class="c">#123</span>
-See also: <span class="c">#456, #789</span></code></pre></figure>]]></content><author><name></name></author><category term="software" /><category term="git" /><summary type="html"><![CDATA[This is a summary of Chris Beams’ post on “How to Write a Git Commit Message” for the purpose of being my quick reference. (As Chris mentions: “This has all been said before” - see his references.) Guidelines Separate subject from body with a blank line Limit the subject line to 50 characters, with hard limit at 72 Capitalize the subject line Do not end the subject line with a period Use the imperative mood in the subject line Wrap the body at 72 characters Use the body to explain what and why vs. how]]></summary></entry><entry><title type="html">ActiveRecord vs Sequel Performance</title><link href="http://hmistry.github.io/software/2017/12/11/activerecord-vs-sequel.html" rel="alternate" type="text/html" title="ActiveRecord vs Sequel Performance" /><published>2017-12-11T00:00:00+00:00</published><updated>2017-12-11T00:00:00+00:00</updated><id>http://hmistry.github.io/software/2017/12/11/activerecord-vs-sequel</id><content type="html" xml:base="http://hmistry.github.io/software/2017/12/11/activerecord-vs-sequel.html"><![CDATA[<p>I ran some benchmarking tests to evaluate the performance difference, if any, between ActiveRecord and Sequel ORM’s - two common ORM’s in the Ruby world. I measured two sets of benchmarks: speed, and memory consumed. In addition, each set was measured against two different databases: SQLite3, and PostgreSQL. The results are summarized below.
-<!--more--></p>
-
-<p id="updated-note"><strong>Updated:</strong> (2017-12-27) I updated the benchmarks to account for ActiveRecord lazily typecasting data on attribute access and Sequel typecasting immediately on retrieval from the database. For an apples-to-apples comparison, the benchmarks now force ActiveRecord to typecast the data so the total computation time and memory used is accounted for in the results for both ORM’s. I also added a set of benchmarks for Sequel with <code class="language-plaintext highlighter-rouge">sequel_pg</code> gem for PostgreSQL database - the <code class="language-plaintext highlighter-rouge">sequel_pg</code> gem replaces the Sequel postgres adapter row fetching and typecasting code with a C version that improves the performance.</p>
-<p><br /></p>
-<h4 id="contents">Contents:</h4>
-<ul>
-  <li><a href="#setup">Setup</a></li>
-  <li><a href="#results">Results:</a>
-    <ul>
-      <li><a href="#1-loading-the-orm">1. Loading the ORM</a></li>
-      <li><a href="#2-creating-records">2. Creating records</a></li>
-      <li><a href="#3-updating-records">3. Updating records</a></li>
-      <li><a href="#4-querying-records">4. Querying records</a></li>
-      <li><a href="#5-queries---lazy-typecasting--timestamps">5. Queries - Lazy typecasting \&amp; Timestamps</a></li>
-    </ul>
-  </li>
-  <li><a href="#conclusion">Conclusion:</a></li>
-</ul>
-
-<p><br /></p>
-<h2 id="setup">Setup</h2>
-<ol>
-  <li>All the tests were done on a local machine (2013 MacBook Pro) i.e. both the database and ruby script ran on the same machine for simplicity and time.</li>
-  <li>Versions used: Ruby v2.4.2, ActiveRecord v5.1.4, Sequel v5.2.0, SQLite v3.16.0, and PostgreSQL v9.6.5.</li>
-  <li>Used <code class="language-plaintext highlighter-rouge">benchmark-ips</code> and <code class="language-plaintext highlighter-rouge">memory_profiler</code> gems to obtain performance measurements.</li>
-  <li>Ran the test on SQLite3 and PostgreSQL databases.</li>
-  <li>The database schema had 3 models - Topic, Post, and Comment - with the following relations - topic has many posts and post has many comments. The database was seeded with 10 topics, 100 posts, and 20,000 comments.</li>
-  <li>Both ORM’s were configured to write a log file like in a real world application. Logging did affect the speed - made it slower.</li>
-  <li>Benchmark code is available on Github <a href="https://github.com/hmistry/ar_sql">here</a>.</li>
-  <li>The tests are grouped as follows:
-    <ol>
-      <li>Loading the ORM</li>
-      <li>Creating records</li>
-      <li>Updating records</li>
-      <li>Querying records</li>
-      <li>Queries - Lazy typecasting &amp; Timestamps</li>
-    </ol>
-  </li>
-</ol>
-
-<p><br /></p>
-<h2 id="results">Results:</h2>
-<p>Things to note:</p>
-<ul>
-  <li>Speed performance - results are shown for both PostgreSQL and SQLite3 databases.</li>
-  <li>Speed is measured in iterations per second, except load time which is in seconds. Higher is better for iterations per second and lower is better for seconds (load time).</li>
-  <li>Memory usage performance - only results for PostgreSQL are shown because results for SQLite3 were very similar and did not offer much insights.</li>
-  <li>Memory is measured in bytes and number of objects for memory allocated and retained (total of 4 measurements). Lower is better for memory allocation and retention.</li>
-</ul>
-
-<p><strong>Key:</strong><br />
-AR =&gt; ActiveRecord gem v5.1.4<br />
-Sql =&gt; Sequel gem v5.2.0<br />
-Sql + sql_pg =&gt; Sequel gem v5.2.0 + Sequel_pg gem v1.8.1 (for PostgreSQL database only)<br /></p>
-
-<p><br />
-<strong>Tests:</strong><br /></p>
-<ol>
-  <li><a href="#loading">Loading the ORM</a></li>
-  <li><a href="#creating">Creating records</a></li>
-  <li><a href="#updating">Updating records</a></li>
-  <li><a href="#querying">Querying records</a></li>
-  <li><a href="#typecasting">Queries - Lazy typecasting &amp; Timestamps</a></li>
-</ol>
-
-<p><br /></p>
-<h3 id="loading">1. Loading the ORM</h3>
-<p>Sequel beats ActiveRecord by ~3x in both speed and memory in loading.</p>
-<ul>
-  <li>It loads in 0.1s vs 0.3s for ActiveRecord.</li>
-  <li>It allocates 6Mb in memory vs 20Mb for ActiveRecord.</li>
-  <li>It doesn’t defer any memory allocation to the first query run unlike ActiveRecord which defers further memory allocation of 200Kb to the first query run (after require). A typical ActiveRecord query is in the 10’s Kb (in this test scenario).</li>
-</ul>
-
-<p><br />
-<strong>ORM Load Time</strong></p>
-
-<p><img src="http://hmistry.github.io/assets/images/load-time.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<strong>ORM Memory Usage</strong></p>
-
-<p><img src="http://hmistry.github.io/assets/images/load-mem.png" alt="Load Memory" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/load-obj.png" alt="Load Memory" class="post-halfwidth-image" /></p>
-
-<p><br />
-<strong>ActiveRecord First Run Memory Usage</strong>
-<br />
-The very first use of any ActiveRecord query (after require) allocates more memory than subsequent queries. This does not happen in Sequel.</p>
-
-<p><img src="http://hmistry.github.io/assets/images/init-run-mem.png" alt="First Run Memory" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/init-run-obj.png" alt="First Run Memory" class="post-halfwidth-image" /></p>
-
-<p><br /></p>
-<h3 id="creating">2. Creating records</h3>
-<p>Measured two aspects in creating a record - one without validations and the other with a presence validation.</p>
-<ul>
-  <li>There is little performance degradation due to the validation but this is a simple validation.</li>
-</ul>
-
-<p>Sequel performs better than ActiveRecord in both speed and memory for creating records.</p>
-<ul>
-  <li>It is 1.8x-2x faster for PostgreSQL and 1.2x faster for SQLite3.</li>
-  <li>It’s memory allocation is lower and memory retention is significantly lower than ActiveRecord (see charts).</li>
-</ul>
-
-<p><br />
-<strong>ORM Speed Performance</strong></p>
-
-<p>Using PostgreSQL:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/create-pg-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/create-val-pg-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-Using SQLite3:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/create-sq3-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/create-val-sq3-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<strong>ORM Memory Usage</strong></p>
-
-<p>Using PostgreSQL:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/create-pg-mem.png" alt="Load Memory" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/create-pg-obj.png" alt="Load Memory" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/create-val-pg-mem.png" alt="Load Memory" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/create-val-pg-obj.png" alt="Load Memory" class="post-halfwidth-image" /></p>
-
-<p><br /></p>
-<h3 id="updating">3. Updating records</h3>
-<p>Measured two different methods of updating a record - one with a hash argument to update an attribute, and the other used method assignment then save to update the record.</p>
-<ul>
-  <li>There is little performance difference between the two update methodologies.</li>
-</ul>
-
-<p>Sequel performs better than ActiveRecord in both speed and memory for updating records.</p>
-<ul>
-  <li>It is 1.7x-2x faster.</li>
-  <li>It’s memory allocation is less than half of ActiveRecord and memory retention is 6x-8x lower than ActiveRecord.</li>
-</ul>
-
-<p><br />
-<strong>ORM Speed Performance</strong></p>
-
-<p>Using PostgreSQL:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/update-pg-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/update2-pg-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-Using SQLite3:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/update-sq3-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/update2-sq3-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<strong>ORM Memory Usage</strong></p>
-
-<p>Using PostgreSQL:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/update-pg-mem.png" alt="Load Memory" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/update-pg-obj.png" alt="Load Memory" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/update2-pg-mem.png" alt="Load Memory" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/update2-pg-obj.png" alt="Load Memory" class="post-halfwidth-image" /></p>
-
-<p><br /></p>
-<h3 id="querying">4. Querying records</h3>
-<p>Querying records revealed some implementation differences in the ORM’s and added some complexity to the benchmarking. For an apples-to-apples comparison, these benchmarks force the ORM’s to typecast the data (if you missed the reason, see the <a href="#updated-note">updated note</a> above). Measured the following methods of querying the database (AR method / Sequel method):</p>
-<ul>
-  <li><code class="language-plaintext highlighter-rouge">#find(id) / #[id]</code></li>
-  <li><code class="language-plaintext highlighter-rouge">#findby() / #find()</code></li>
-  <li><code class="language-plaintext highlighter-rouge">#where()</code></li>
-  <li><code class="language-plaintext highlighter-rouge">#first</code></li>
-  <li>Eager load associated model, <code class="language-plaintext highlighter-rouge">#where().includes() / #where().eager()</code> (retrieves 1 + 100 records)</li>
-  <li><code class="language-plaintext highlighter-rouge">#where().order()</code> query (retrieves 50 records)</li>
-</ul>
-
-<p>Sequel generally performed better than ActiveRecord in both speed and memory except for one query.</p>
-<ul>
-  <li>It is 1.1x-2x faster without <code class="language-plaintext highlighter-rouge">sequel_pg</code> except for one query where it is 20% slower.</li>
-  <li>It’s memory allocation and retention is less than ActiveRecord in all but one query.</li>
-  <li>Sequel with <code class="language-plaintext highlighter-rouge">sequel_pg</code> is 1.6x-3.8x faster than ActiveRecord.</li>
-  <li>Sequel with <code class="language-plaintext highlighter-rouge">sequel_pg</code> is significantly lower in memory allocation and has similar, if not same, memory retention as sequel.</li>
-</ul>
-
-<p><br />
-<strong>ORM Speed Performance</strong></p>
-
-<p>Using PostgreSQL:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/find-pg-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/findby-pg-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/where-pg-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/first-pg-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/eager-pg-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/postwo-pg-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-SQLite3 Results shown in next <a href="#typecasting">section #5</a>.</p>
-
-<p><br />
-<strong>ORM Memory Usage</strong></p>
-
-<p>Using PostgreSQL:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/find-pg-mem.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/find-pg-obj.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/findby-pg-mem.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/findby-pg-obj.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/where-pg-mem.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/where-pg-obj.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/first-pg-mem.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/first-pg-obj.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/eager-pg-mem.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/eager-pg-obj.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/postwo-pg-mem.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/postwo-pg-obj.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br /></p>
-<h3 id="typecasting">5. Queries - Lazy typecasting &amp; Timestamps</h3>
-<p>These benchmarks explore:</p>
-<ul>
-  <li>ActiveRecord’s defered typecasting gain/impact on performance (measured the same queries as above - only SQLite3 ones are shown here).</li>
-  <li>Typecasting timestamps are slow and is the cause of Sequel slower performance in the one query above.</li>
-</ul>
-
-<p>Lazy typecasting gain/impact:</p>
-<ul>
-  <li>Sequel has the same performance whether you force typecasting through attribute access or not.</li>
-  <li>ActiveRecord shows a 10-50% reduction in speed due to deferred typecasting when you access the attribute data.</li>
-  <li>It is interesting that even with this optimization, ActiveRecord still looses to Sequel in some queries.</li>
-</ul>
-
-<p>Retrieving timestamps impact:</p>
-<ul>
-  <li>The <code class="language-plaintext highlighter-rouge">#where().order()</code> query performance without retrieving timestamp data increases 1.9x for ActiveRecord and 5.8x for Sequel.</li>
-  <li>The <code class="language-plaintext highlighter-rouge">#where().order()</code> query performance of retrieving the timestamp data only (nothing else) is close to retrieving the full record data for both ORM’s.</li>
-  <li>This shows that the low performance of <code class="language-plaintext highlighter-rouge">#where().order()</code> query is correlated to retrieving timestamp data for the 50 records.</li>
-</ul>
-
-<p><br />
-<strong>ORM query performance</strong></p>
-
-<p>Using SQLite3:</p>
-
-<p><img src="http://hmistry.github.io/assets/images/find-sq3-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/findby-sq3-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/where-sq3-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/first-sq3-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/eager-sq3-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/postwo-sq3-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br />
-<strong>Timestamps performance cost in <code class="language-plaintext highlighter-rouge">#where().order()</code> query</strong></p>
-
-<p><br />
-<img src="http://hmistry.github.io/assets/images/postwo-sq3-ips.png" alt="Load Time" class="post-halfwidth-image post-halfwidth-image-left" />
-<img src="http://hmistry.github.io/assets/images/postwo2-sq3-ips.png" alt="Load Time" class="post-halfwidth-image" /></p>
-
-<p><br /></p>
-<h2 id="conclusion">Conclusion:</h2>
-<p>Summarizing the benchmark results:</p>
-<ul>
-  <li>In loading, Sequel beats ActiveRecord by ~3x in speed and memory.</li>
-  <li>In creating new records, Sequel performs 1.2x-2x better than ActiveRecord in speed and uses less memory.</li>
-  <li>In updating records, Sequel performs 1.7x-2x better than ActiveRecord in speed and uses less than half the memory.</li>
-  <li>In querying:
-    <ul>
-      <li>Sequel without <code class="language-plaintext highlighter-rouge">sequel_pg</code> is 1.1x-2x faster than ActiveRecord except for one query where it is 20% slower.</li>
-      <li>Sequel memory allocation and retention is less than ActiveRecord in all but one query.</li>
-      <li>Sequel with <code class="language-plaintext highlighter-rouge">sequel_pg</code> is 1.6x-3.8x faster than ActiveRecord.</li>
-      <li>Sequel with <code class="language-plaintext highlighter-rouge">sequel_pg</code> is significantly lower in memory allocation and has similar, if not same, memory retention as sequel (which is lower than ActiveRecord).</li>
-      <li>Retrieving timestamp data can impact speed performance significantly for both ORM’s.</li>
-    </ul>
-  </li>
-</ul>
-
-<p>In conclusion, the overall performance of Sequel is much better than ActiveRecord both in speed and memory usage by a good margin. The lower memory usage also helps to reduce garbage collection overhead in an application. I liked the fact Sequel does not defer some object allocation when loading the library, and it immediately typecasts the data on retrieval when querying. This means once the query is executed, the data is ready for consumption. A side note on querying - typecasting timestamps are slow so consider excluding it when retrieving records from the database for performance critical queries. Lastly, I was quite impressed with the significant performance boost of Sequel with the <code class="language-plaintext highlighter-rouge">sequel_pg</code> addon used with PostgreSQL databases - it’s definitely a must use addon, especially when the only thing you have to do is add it to the <code class="language-plaintext highlighter-rouge">Gemfile</code>!</p>]]></content><author><name></name></author><category term="software" /><category term="ruby" /><category term="performance" /><summary type="html"><![CDATA[I ran some benchmarking tests to evaluate the performance difference, if any, between ActiveRecord and Sequel ORM’s - two common ORM’s in the Ruby world. I measured two sets of benchmarks: speed, and memory consumed. In addition, each set was measured against two different databases: SQLite3, and PostgreSQL. The results are summarized below.]]></summary></entry></feed>
+See also: <span class="c">#456, #789</span></code></pre></figure>]]></content><author><name></name></author><category term="software" /><category term="git" /><summary type="html"><![CDATA[This is a summary of Chris Beams’ post on “How to Write a Git Commit Message” for the purpose of being my quick reference. (As Chris mentions: “This has all been said before” - see his references.) Guidelines Separate subject from body with a blank line Limit the subject line to 50 characters, with hard limit at 72 Capitalize the subject line Do not end the subject line with a period Use the imperative mood in the subject line Wrap the body at 72 characters Use the body to explain what and why vs. how]]></summary></entry></feed>

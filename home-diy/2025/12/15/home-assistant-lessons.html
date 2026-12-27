@@ -8,18 +8,18 @@
 <meta name="generator" content="Jekyll v4.4.1" />
 <meta property="og:title" content="Home Assistant: Lessons Learned" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 6+ months. Below are my experience-based tips that may help you build a stable Home Assistant platform." />
-<meta name="twitter:description" property="og:description" content="My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 6+ months. Below are my experience-based tips that may help you build a stable Home Assistant platform." />
+<meta name="description" content="My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 18+ months and counting. Below are my current setup, the experience-based tips that keep it stable, and a log of maintenance procedures for future reference. Updated December 2026: added my hardware and app list, long-term history with InfluxDB, recording offline device states, using Claude for dashboards, and Raspberry Pi and ESP32 bootloader updates." />
+<meta name="twitter:description" property="og:description" content="My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 18+ months and counting. Below are my current setup, the experience-based tips that keep it stable, and a log of maintenance procedures for future reference. Updated December 2026: added my hardware and app list, long-term history with InfluxDB, recording offline device states, using Claude for dashboards, and Raspberry Pi and ESP32 bootloader updates." />
 <link rel="canonical" href="http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html" />
 <meta property="og:url" content="http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html" />
 <meta property="og:site_name" content="Hiren Mistry" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2025-12-15T00:00:00+00:00" />
-<meta property="article:modified_time" content="2025-12-15T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-12-26T00:00:00+00:00" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="Home Assistant: Lessons Learned" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2025-12-15T00:00:00+00:00","datePublished":"2025-12-15T00:00:00+00:00","description":"My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 6+ months. Below are my experience-based tips that may help you build a stable Home Assistant platform.","headline":"Home Assistant: Lessons Learned","mainEntityOfPage":{"@type":"WebPage","@id":"http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html"},"url":"http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","dateModified":"2026-12-26T00:00:00+00:00","datePublished":"2025-12-15T00:00:00+00:00","description":"My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 18+ months and counting. Below are my current setup, the experience-based tips that keep it stable, and a log of maintenance procedures for future reference. Updated December 2026: added my hardware and app list, long-term history with InfluxDB, recording offline device states, using Claude for dashboards, and Raspberry Pi and ESP32 bootloader updates.","headline":"Home Assistant: Lessons Learned","mainEntityOfPage":{"@type":"WebPage","@id":"http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html"},"url":"http://hmistry.github.io/home-diy/2025/12/15/home-assistant-lessons.html"}</script>
 <!-- End Jekyll SEO tag -->
 <link rel="stylesheet" href="/assets/main.css"><link type="application/atom+xml" rel="alternate" href="http://hmistry.github.io/feed.xml" title="Hiren Mistry" /><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-D7C7HX2GK4"></script>
@@ -160,178 +160,372 @@
       </time></p></header>
 
   <div class="post-content e-content" itemprop="articleBody">
-    <p>My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 6+ months.</p>
+    <p>My first 3 months of using Home Assistant (HA) on a Raspberry Pi 5 were unreliable: frequent database corruption, failed boots and data loss. After researching and addressing the root causes, Home Assistant has now been stable and running smoothly for 18+ months and counting.</p>
 
-<p>Below are my experience-based tips that may help you build a stable Home Assistant platform.</p>
+<p>Below are my current setup, the experience-based tips that keep it stable, and a log of maintenance procedures for future reference.</p>
+
+<p><em>Updated December 2026: added my hardware and app list, long-term history with InfluxDB, recording offline device states, using Claude for dashboards, and Raspberry Pi and ESP32 bootloader updates.</em></p>
 
 <!--more-->
 
-<ol>
-  <li>
-    <p>SD Card → SSD (Most Important Fix)</p>
+<h2 id="my-current-setup">My Current Setup</h2>
 
+<p>This is what works well for me.</p>
+
+<h3 id="hardware">Hardware</h3>
+
+<ul>
+  <li>Raspberry Pi 5 8GB</li>
+  <li>Raspberry Pi heatsink</li>
+  <li>27W USB-C PD power supply</li>
+  <li>M.2 NVMe HAT</li>
+  <li>128GB M.2 NVMe SSD</li>
+  <li>Raspberry Pi 5 case (needs to fit the HAT+SSD)</li>
+</ul>
+
+<h3 id="useful-apps-add-ons-and-integrations">Useful Apps (Add-ons) and Integrations</h3>
+
+<ul>
+  <li><strong>MariaDB:</strong> stable, performant database. SQLite kept getting corrupted after a few weeks of use.</li>
+  <li><strong>InfluxDB:</strong> stores states and measurement data at their recorded timestamps.</li>
+  <li><strong>Uptime Kuma:</strong> checks internet and Wi-Fi uptime.</li>
+  <li><strong>HomeKit Bridge / HomeKit Device:</strong> see and control devices using HomeKit.</li>
+  <li><strong>Cloudflared:</strong> access HA over the internet through a secure tunnel.</li>
+  <li><strong>Advanced SSH &amp; Terminal:</strong> console access.</li>
+  <li><strong>FileBrowser:</strong> good file browsing UI with a text editor.</li>
+</ul>
+
+<h2 id="stability-fixes">Stability Fixes</h2>
+
+<h3 id="1-sd-card--ssd-most-important-fix">1. SD Card → SSD (Most Important Fix)</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>SD cards failed repeatedly once backups exceeded ~100 MB</li>
-          <li>Resulted in database file corruption and failed boots</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Avoid SD cards entirely for long-term HA installs</li>
-          <li>Use a NVMe SSD for main disk</li>
-        </ul>
-      </li>
+      <li>SD cards failed repeatedly once backups exceeded ~100 MB</li>
+      <li>Resulted in database file corruption and failed boots</li>
     </ul>
   </li>
-  <li>
-    <p>SQLite → MariaDB (Second Most Important Fix)</p>
-
+  <li>Fix:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>SQLite database corruption occurred frequently</li>
-          <li>Unsure whether root cause was SD card I/O, SQLite itself, or bad (entity) data</li>
-          <li>Lost historical data multiple times and had to start fresh</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Switch recorder to MariaDB (HA add-on)</li>
-          <li>Much more stable, even with large backup sizes and data migrations during updates</li>
-        </ul>
-      </li>
+      <li>Avoid SD cards entirely for long-term HA installs</li>
+      <li>Use an NVMe SSD for main disk</li>
     </ul>
   </li>
-  <li>
-    <p>Backups (Off-Device) (Third Most Important Thing)</p>
+</ul>
 
+<h3 id="2-sqlite--mariadb-second-most-important-fix">2. SQLite → MariaDB (Second Most Important Fix)</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>On-device backups don’t help when storage fails or file corruption occurs</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Back up frequently</li>
-          <li>Download backups off the HA disk periodically</li>
-          <li>Download and store backup encryption key off-device, see <code class="language-plaintext highlighter-rouge">Settings → System → Backup → Configure Backup Settings → Download Emergency Kit</code></li>
-          <li>Worst-case you minimize data loss to your most recent backup or easily restore all the devices, integrations, and configurations for a fresh start</li>
-        </ul>
-      </li>
+      <li>SQLite database corruption occurred frequently</li>
+      <li>Unsure whether root cause was SD card I/O, SQLite itself, or bad (entity) data</li>
+      <li>Lost historical data multiple times and had to start fresh</li>
     </ul>
   </li>
-  <li>
-    <p>“Disable → Change → Enable” Strategy For Modifying Entities</p>
-
+  <li>Fix:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>Modifying or deleting entities while active sometimes preceded DB issues</li>
-          <li>Using uninitialized entities in templates caused unpredictable behavior</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Disable entities before modifying or deleting</li>
-          <li>Re-enable after changes made and allow time for update events if applicable</li>
-        </ul>
-      </li>
+      <li>Switch recorder to MariaDB (HA add-on)</li>
+      <li>Much more stable, even with large backup sizes and data migrations during updates</li>
     </ul>
   </li>
-  <li>
-    <p>Be Patient With Boot / Shutdown</p>
+</ul>
 
+<h3 id="3-backups-off-device-third-most-important-thing">3. Backups (Off-Device) (Third Most Important Thing)</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>HA appears “hung” during boot or shutdown</li>
-          <li>Power-cycling too early made things worse by increasing file corruption risk</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Wait several minutes for Raspberry Pi to shutdown processes or boot up</li>
-          <li>Raspberry Pi is not a high-performance computer</li>
-        </ul>
-      </li>
+      <li>On-device backups don’t help when storage fails or file corruption occurs</li>
     </ul>
   </li>
-  <li>
-    <p>HA Upgrades Can Fail On Reboot</p>
-
+  <li>Fix:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>Failed boots after HA upgrades</li>
-          <li>Components with custom logic can fail on reboot after due to missing or uninitialized states</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Backup before every upgrade (download to off-device)</li>
-          <li>Harden custom logic/formulas against uninitialized, unknown, unavailable, none, or null states (see this <a href="https://community.home-assistant.io/t/how-to-handle-unknown-or-unavailable-states-in-template-entities-or-automations/411632/15">post on states</a>)</li>
-          <li>Use the Template Editor under <code class="language-plaintext highlighter-rouge">Developer Tools → Template</code> to test your formulas or state values</li>
-          <li>Check <code class="language-plaintext highlighter-rouge">Developer Tools → Statistics</code> and fix any issues</li>
-          <li>Check logs for any critical errors before and after upgrading under <code class="language-plaintext highlighter-rouge">Settings → System → Logs</code> and select the services/add-ons in the dropdown button</li>
-          <li>Use “Disable → change → enable” strategy when modifying entities</li>
-          <li>Sometimes starting fresh (without importing bad historical data) is necessary</li>
-        </ul>
-      </li>
+      <li>Back up frequently</li>
+      <li>Download backups off the HA disk periodically</li>
+      <li>Download and store backup encryption key off-device, see <code class="language-plaintext highlighter-rouge">Settings → System → Backup → Configure Backup Settings → Download Emergency Kit</code></li>
+      <li>Worst-case you minimize data loss to your most recent backup or easily restore all the devices, integrations, and configurations for a fresh start</li>
     </ul>
   </li>
-  <li>
-    <p>Always Validate Changes to <code class="language-plaintext highlighter-rouge">configuration.yaml</code></p>
+</ul>
 
+<h3 id="4-disable--change--enable-strategy-for-modifying-entities">4. “Disable → Change → Enable” Strategy For Modifying Entities</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>Invalid YAML configuration can prevent HA from booting</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Run “Check Configuration” under <code class="language-plaintext highlighter-rouge">Developer Tools → YAML → Check Configuration</code> after making changes and before restarting HA</li>
-        </ul>
-      </li>
+      <li>Modifying or deleting entities while active sometimes preceded DB issues</li>
+      <li>Using uninitialized entities in templates caused unpredictable behavior</li>
     </ul>
   </li>
-  <li>
-    <p>Clear Cache to Fix Broken Dashboards</p>
-
+  <li>Fix:
     <ul>
-      <li>Problem:
-        <ul>
-          <li>Energy, Logs, or History pages fail to load but other dashboard works</li>
-        </ul>
-      </li>
-      <li>Fix:
-        <ul>
-          <li>Test dashboard in a private browser window</li>
-          <li>If it works, clear caches</li>
-          <li>Desktop browser: hard reload / clear cache</li>
-          <li>iOS app: <code class="language-plaintext highlighter-rouge">Settings → Debug → Reset Frontend Cache</code></li>
-        </ul>
-      </li>
+      <li>Disable entities before modifying or deleting</li>
+      <li>Re-enable after changes made and allow time for update events if applicable</li>
     </ul>
   </li>
-  <li>
-    <p>Pairing Bluetooth Keyboard / Mouse via CLI to RPi</p>
+</ul>
 
+<h3 id="5-be-patient-with-boot--shutdown">5. Be Patient With Boot / Shutdown</h3>
+
+<ul>
+  <li>Problem:
     <ul>
-      <li>Reference: <a href="https://www.youtube.com/watch?v=UEmSsscijKE">Pairing Bluetooth Devices</a></li>
+      <li>HA appears “hung” during boot or shutdown</li>
+      <li>Power-cycling too early made things worse by increasing file corruption risk</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Wait several minutes for Raspberry Pi to shut down processes or boot up</li>
+      <li>Raspberry Pi is not a high-performance computer</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="6-ha-upgrades-can-fail-on-reboot">6. HA Upgrades Can Fail On Reboot</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>Failed boots after HA upgrades</li>
+      <li>Components with custom logic can fail after a reboot due to missing or uninitialized states</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Backup before every upgrade (download to off-device)</li>
+      <li>Harden custom logic/formulas against uninitialized, unknown, unavailable, none, or null states (see this <a href="https://community.home-assistant.io/t/how-to-handle-unknown-or-unavailable-states-in-template-entities-or-automations/411632/15">post on states</a>)</li>
+      <li>Use the Template Editor under <code class="language-plaintext highlighter-rouge">Developer Tools → Template</code> to test your formulas or state values</li>
+      <li>Check <code class="language-plaintext highlighter-rouge">Developer Tools → Statistics</code> and fix any issues</li>
+      <li>Check logs for any critical errors before and after upgrading under <code class="language-plaintext highlighter-rouge">Settings → System → Logs</code> and select the services/add-ons in the dropdown button</li>
+      <li>Use “Disable → change → enable” strategy when modifying entities</li>
+      <li>Sometimes starting fresh (without importing bad historical data) is necessary</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="7-always-validate-changes-to-configurationyaml">7. Always Validate Changes to <code class="language-plaintext highlighter-rouge">configuration.yaml</code></h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>Invalid YAML configuration can prevent HA from booting</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Run “Check Configuration” under <code class="language-plaintext highlighter-rouge">Developer Tools → YAML → Check Configuration</code> after making changes and before restarting HA</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="data-history">Data History</h2>
+
+<h3 id="8-keep-detailed-long-term-history-in-influxdb">8. Keep Detailed Long-Term History in InfluxDB</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>HA keeps full state history for 10 days by default (<code class="language-plaintext highlighter-rouge">purge_keep_days</code> in the recorder)</li>
+      <li>Sensor measurements are also saved as 5-minute statistics and deleted on the same schedule. After that, only hourly min, max, and mean values remain (see <a href="https://www.home-assistant.io/docs/configuration/long-term-statistics/">long-term statistics</a>).</li>
+      <li>This is sufficient for normal use, but not for detailed analysis of older data. For example, hourly values cannot show how fast a room’s temperature rises or falls, in minutes, or correlate those changes with different heater modes (states).</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Use InfluxDB to store the sensor data and states that need accurate timestamps</li>
+      <li>Set up the connection under <code class="language-plaintext highlighter-rouge">Settings → Devices &amp; services → Add Integration → InfluxDB</code></li>
       <li>
-        <p>Shell Commands used:</p>
+        <p>Choose what to store in <code class="language-plaintext highlighter-rouge">configuration.yaml</code>, by single entity or by pattern:</p>
 
-        <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># On your computer terminal</span>
+        <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">influxdb</span><span class="pi">:</span>
+  <span class="na">include</span><span class="pi">:</span> <span class="c1"># limits what's sent</span>
+    <span class="na">entities</span><span class="pi">:</span> <span class="c1"># single entities</span>
+      <span class="pi">-</span> <span class="s">sensor.hvac_mode</span>
+      <span class="pi">-</span> <span class="s">binary_sensor.heater_running</span>
+    <span class="na">entity_globs</span><span class="pi">:</span> <span class="c1"># all entities that match a pattern</span>
+      <span class="pi">-</span> <span class="s">sensor.*_temperature</span>
+      <span class="pi">-</span> <span class="s">sensor.*_humidity</span>
+</code></pre></div>        </div>
+      </li>
+      <li>Without an <code class="language-plaintext highlighter-rouge">include</code> or <code class="language-plaintext highlighter-rouge">exclude</code> filter, every entity is sent</li>
+      <li>Check the configuration (see #7) and restart HA to apply the changes</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="9-record-the-state-of-offline-devices">9. Record the State of Offline Devices</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>When a device goes offline, its entities change to <code class="language-plaintext highlighter-rouge">unavailable</code>. An entity with no value yet is <code class="language-plaintext highlighter-rouge">unknown</code>.</li>
+      <li><code class="language-plaintext highlighter-rouge">unknown</code> and <code class="language-plaintext highlighter-rouge">unavailable</code> states are not sent to InfluxDB, so you cannot derive good usage stats or correlate data with when a device was offline or online</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>
+        <p>Add a template sensor that reports these states as <code class="language-plaintext highlighter-rouge">offline</code>:</p>
+
+        <div class="language-jinja highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{{</span> <span class="s1">'offline'</span> <span class="nv">if</span> <span class="nv">states</span><span class="p">(</span><span class="s1">'sensor.xyz_state'</span><span class="p">)</span> <span class="nv">in</span> <span class="p">[</span><span class="s1">'unavailable'</span><span class="p">,</span> <span class="s1">'unknown'</span><span class="p">]</span> <span class="nv">else</span> <span class="nv">states</span><span class="p">(</span><span class="s1">'sensor.xyz_state'</span><span class="p">)</span> <span class="cp">}}</span>
+</code></pre></div>        </div>
+      </li>
+      <li>Add the template sensor to the InfluxDB <code class="language-plaintext highlighter-rouge">include</code> list (see #8)</li>
+      <li>Use this for text states only. A sensor with a unit of measurement must be numeric, so <code class="language-plaintext highlighter-rouge">offline</code> is not a valid value for it.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="dashboards">Dashboards</h2>
+
+<h3 id="10-clear-cache-to-fix-broken-dashboards">10. Clear Cache to Fix Broken Dashboards</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>Energy, Logs, or History pages fail to load but other dashboards work</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Test dashboard in a private browser window</li>
+      <li>If it works, clear caches</li>
+      <li>Desktop browser: hard reload / clear cache</li>
+      <li>iOS app: <code class="language-plaintext highlighter-rouge">Settings → Debug → Reset Frontend Cache</code></li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="11-use-claude-to-build-dashboards-without-direct-access-to-ha">11. Use Claude to Build Dashboards, Without Direct Access to HA</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>Claude is really helpful for creating dashboards, but I have not given it direct access to my HA</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Give Claude a sanitized copy of the HA files to work on:
+        <ul>
+          <li>Dashboard YAML</li>
+          <li><code class="language-plaintext highlighter-rouge">configuration.yaml</code></li>
+          <li>Automations and scripts YAML</li>
+          <li>Entity list or registry</li>
+        </ul>
+      </li>
+      <li>Before sharing the files, I manually remove location coordinates, tokens, API keys, and secrets</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="maintenance-log">Maintenance Log</h2>
+
+<h3 id="12-update-the-raspberry-pi-5-bootloader">12. Update the Raspberry Pi 5 Bootloader</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li><a href="https://github.com/home-assistant/operating-system/releases/tag/18.0">Home Assistant OS 18.0</a> needs a Raspberry Pi 5 bootloader dated 2025-02-12 or newer. With an older one, display output can stop early in boot.</li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Make a backup and update the bootloader with one of these methods:
+        <ol>
+          <li>
+            <p>Before the OS update, with a display and keyboard connected to the Raspberry Pi. Enter <code class="language-plaintext highlighter-rouge">login</code> to get to the OS prompt, then run:</p>
+
+            <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rpi-eeprom-update <span class="nt">-a</span>
+</code></pre></div>            </div>
+          </li>
+          <li>Before the OS update, use Raspberry Pi Imager to write a bootloader update image to a spare SD card, and boot from it</li>
+          <li>
+            <p>Right after the OS update, over SSH:</p>
+
+            <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ha os boards raspberrypi firmware update <span class="c"># use this after HAOS 18.0</span>
+</code></pre></div>            </div>
+          </li>
+        </ol>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="13-update-the-esp32-bootloader-esphome">13. Update the ESP32 Bootloader (ESPHome)</h3>
+
+<ul>
+  <li>Problem:
+    <ul>
+      <li>
+        <p>ESPHome logs showed this on an ESP32 device:</p>
+
+        <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ESPHome version 2026.6.4 compiled on 2026-07-05 13:41:25 -0700
+ESP32 Chip: ESP32 rev3.1, 2 core(s)
+Chip rev &gt;= 3.0 detected. Set minimum_chip_revision: "3.1" under esp32 &gt; framework &gt; advanced to reduce binary size
+Bootloader too old for OTA rollback and SRAM1 as IRAM (+40KB). Flash via USB once to update the bootloader
+</code></pre></div>        </div>
+      </li>
+      <li>
+        <p>Normal wireless (OTA) updates do not replace the bootloader</p>
+      </li>
+    </ul>
+  </li>
+  <li>Fix:
+    <ul>
+      <li>Option 1: flash once via USB, as the log says</li>
+      <li>Option 2 (what I used): update it wirelessly. Full steps are in <a href="https://www.dbrand666.com/upgrading-esp32-bootloader-wirelessly-using-esphome/">Upgrading ESP32 bootloader wirelessly using ESPHome</a>. In short:
+        <ol>
+          <li>
+            <p>Temporarily allow bootloader updates over OTA and install:</p>
+
+            <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">ota</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">platform</span><span class="pi">:</span> <span class="s">esphome</span>
+    <span class="na">allow_partition_access</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div>            </div>
+          </li>
+          <li>
+            <p>From the ESPHome container shell, flash the bootloader and check the logs:</p>
+
+            <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> /config/esphome
+esphome upload <span class="nt">--bootloader</span> your-device.yaml
+esphome logs your-device.yaml
+</code></pre></div>            </div>
+          </li>
+          <li>
+            <p>Only after the log says the bootloader supports SRAM1 as IRAM, remove <code class="language-plaintext highlighter-rouge">allow_partition_access</code>, add the settings below, and install again:</p>
+
+            <div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">esp32</span><span class="pi">:</span>
+  <span class="na">framework</span><span class="pi">:</span>
+    <span class="na">advanced</span><span class="pi">:</span>
+      <span class="na">minimum_chip_revision</span><span class="pi">:</span> <span class="s2">"</span><span class="s">3.1"</span> <span class="c1"># match the revision in your log</span>
+      <span class="na">sram1_as_iram</span><span class="pi">:</span> <span class="kc">true</span>
+</code></pre></div>            </div>
+          </li>
+        </ol>
+      </li>
+      <li>Do not interrupt the bootloader flash, and do not enable <code class="language-plaintext highlighter-rouge">sram1_as_iram</code> on the old bootloader. Either can leave the device unbootable until it is flashed via USB.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="14-pairing-bluetooth-keyboard--mouse-via-cli-to-rpi">14. Pairing Bluetooth Keyboard / Mouse via CLI to RPi</h3>
+
+<ul>
+  <li>Reference: <a href="https://www.youtube.com/watch?v=UEmSsscijKE">Pairing Bluetooth Devices</a></li>
+  <li>
+    <p>Shell Commands used:</p>
+
+    <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># On your computer terminal</span>
 ssh pi@raspberrypi.local
 
 <span class="c"># On the Raspberry Pi</span>
 <span class="nb">sudo </span>bluetoothctl
 agent on
-default agent
+default-agent
 scan on
 <span class="c"># Wait for device address</span>
 scan off
@@ -340,47 +534,45 @@ devices <span class="c"># To print list of devices found and their addresses</sp
 pair AA:BB:CC:DD:EE:FF
 connect AA:BB:CC:DD:EE:FF
 trust AA:BB:CC:DD:EE:FF <span class="c"># Allows RPi to trust device and reconnect on reboot</span>
-</code></pre></div>        </div>
-      </li>
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="15-nvme-ssd-installation">15. NVMe SSD Installation</h3>
+
+<ul>
+  <li>References:
+    <ul>
+      <li><a href="https://warmestrobot.com/blog/2024/06/27/raspberry-pi-network-boot-guide-2/">Raspberry Pi Boot Guide</a></li>
+      <li><a href="https://www.martinrowan.co.uk/2024/02/installing-home-assistant-on-raspberry-pi-5-nvme-storage/">HA install on Raspberry Pi 5 with NVMe SSD</a></li>
     </ul>
   </li>
-  <li>
-    <p>NVMe SSD Installation</p>
+</ul>
 
+<h3 id="16-recover-files-from-a-failed-haos-boot-and-no-off-device-backup">16. Recover Files From a Failed HAOS Boot and No Off-Device Backup</h3>
+
+<ul>
+  <li>Notes
     <ul>
-      <li>References:
-        <ul>
-          <li><a href="https://warmestrobot.com/blog/2024/06/27/raspberry-pi-network-boot-guide-2/">Raspberry Pi Boot Guide</a></li>
-          <li><a href="https://www.martinrowan.co.uk/2024/02/installing-home-assistant-on-raspberry-pi-5-nvme-storage/">HA install on Raspberry Pi 5 with NVMe SSD</a></li>
-        </ul>
-      </li>
+      <li>Credits to HA community forum contributors for the solution (sorry, I lost the link to where I found it)</li>
+      <li>You can recover all the config files or on-device backups if you have the encryption key to unlock it on restore</li>
+      <li><a href="https://community.home-assistant.io/t/home-assistant-addon-filebrowser/282108">FileBrowser add-on</a>: GUI File browser</li>
+      <li><a href="https://github.com/hassio-addons/addon-ssh">Advanced SSH &amp; Terminal add-on</a>: SSH Terminal</li>
     </ul>
   </li>
-  <li>
-    <p>Recover Files From a Failed HAOS Boot and No Off-Device Backup</p>
+  <li>Steps:
+    <ol>
+      <li>Original HA SD card fails to boot - put aside</li>
+      <li>Use a new SD card and install a fresh copy of Home Assistant on it</li>
+      <li>Put the new SD card in Raspberry Pi and set up a new HA instance (no restoring backups)</li>
+      <li>Install Advanced SSH/Terminal and FileBrowser add-ons</li>
+      <li>Config SSH/Terminal and disable protection mode</li>
+      <li>Insert failed SD card via USB port on Raspberry Pi</li>
+      <li>Wait for notification in Settings saying multiple HAOS detected… make note of the USB path eg /dev/sda8 but do not fix</li>
+      <li>
+        <p>In HA SSH Terminal, do the following:</p>
 
-    <ul>
-      <li>Notes
-        <ul>
-          <li>Credits to HA community forum contributors for the solution (sorry, I lost the link to where I found it)</li>
-          <li>You can recover all the config files or on-device backups if you have the encryption key to unlock it on restore</li>
-          <li><a href="https://community.home-assistant.io/t/home-assistant-addon-filebrowser/282108">FileBrowser add-on</a>: GUI File browser</li>
-          <li><a href="https://github.com/hassio-addons/addon-ssh">Advanced SSH &amp; Terminal add-on</a>: SSH Terminal</li>
-        </ul>
-      </li>
-      <li>Steps:
-        <ol>
-          <li>Original HA SD card fails to boot - put aside</li>
-          <li>Use a new SD card and install a fresh copy of Home Assistant on it</li>
-          <li>Put the new SD card in Raspberry Pi and setup new HA instance (no restoring backups)</li>
-          <li>Install Advanced SSH/Terminal and FileBrowser add-ons</li>
-          <li>Config SSH/Terminal and disable protection mode</li>
-          <li>Insert failed SD card via USB port on Raspberry Pi</li>
-          <li>Wait for notification in Settings saying multiple HAOS detected… make note of the USB path eg /dev/sda8 but do not fix</li>
-          <li>
-            <p>In HA SSH Terminal, do the following:</p>
-
-            <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># login to correct container shell to access usb</span>
+        <div class="language-shell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># login to correct container shell to access usb</span>
 <span class="nb">sudo </span>docker <span class="nb">exec</span> <span class="nt">-it</span> homeassistant /bin/bash
 <span class="nb">mkdir</span> /config/tmp <span class="c"># create a tmp folder</span>
 mount /dev/sda8 /config/tmp <span class="c"># mount SD card usb to tmp folder</span>
@@ -395,15 +587,13 @@ mount /dev/sda8 /config/tmp <span class="c"># mount SD card usb to tmp folder</s
 <span class="c"># unmount USB</span>
 umount /config/tmp
 <span class="nb">exit</span> <span class="c"># exits the docker bash shell and brings you back to your terminal shell</span>
-</code></pre></div>            </div>
-          </li>
-          <li>Use FileBrowser to download /config/old_data</li>
-          <li>Re-enable SSH/Terminal protection mode</li>
-        </ol>
+</code></pre></div>        </div>
       </li>
-    </ul>
+      <li>Use FileBrowser to download /config/old_data</li>
+      <li>Re-enable SSH/Terminal protection mode</li>
+    </ol>
   </li>
-</ol>
+</ul>
 
 <h2 id="summary">Summary</h2>
 
@@ -419,6 +609,8 @@ umount /config/tmp
 
 <p>Now Home Assistant behaves like a reliable system!</p>
 
+<p>I’d like to give a big thank you to the Home Assistant and ESPHome teams for all the stability improvements and enhancements to the platforms.</p>
+
 
   </div>
 
@@ -429,7 +621,7 @@ umount /config/tmp
     </main><footer class="site-footer">
   <div class="wrapper">
     <small>
-      &copy; <time datetime="2026-12-12T05:44:56+00:00">2026</time>. All rights reserved.
+      &copy; <time datetime="2026-12-27T06:22:35+00:00">2026</time>. All rights reserved.
     </small>
   </div>
 </footer>
